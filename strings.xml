@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Replay AI</string>
+    <string name="app_full_name">REPLAY Personal AI</string>
+    <string name="app_tagline">YOUR WORLD. YOUR COMMAND. YOUR AI.</string>
+    <string name="notification_listener_label">Replay AI Notification Bridge</string>
+    <string name="accessibility_service_label">Replay AI System Navigation</string>
+    <string name="accessibility_service_description">Allows Replay AI to perform user-requested global navigation actions (Home, Back, Recents, Notifications) only when explicitly commanded.</string>
+</resources>
