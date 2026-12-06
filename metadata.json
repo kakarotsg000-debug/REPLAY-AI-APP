@@ -1,0 +1,6 @@
+{
+  "name": "Replay AI",
+  "description": "JARVIS-inspired personal AI assistant for Android with voice interaction, autonomous multi-step planning, personal memory, and device control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

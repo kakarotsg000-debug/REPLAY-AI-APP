@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences and assistant configuration for Replay AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["ENGLISH", "HINDI", "HINGLISH", "AUTO"],
+          "description": "Preferred interaction language."
+        },
+        "personalityMode": {
+          "type": "string",
+          "enum": ["JARVIS_CALM", "EXECUTIVE", "TUTOR", "CONCISE"],
+          "description": "Active Replay AI personality profile."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "personalityMode", "createdAt", "updatedAt"]
+    },
+    "MemoryEntry": {
+      "title": "MemoryEntry",
+      "description": "User-approved long-term personal memory stored by Replay AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "category": {
+          "type": "string",
+          "enum": ["PREFERENCE", "PROJECT", "HABIT", "APP", "GENERAL"],
+          "description": "Memory category."
+        },
+        "title": { "type": "string", "description": "Short title or key of the memory." },
+        "content": { "type": "string", "description": "Memory fact or preference details." },
+        "approved": { "type": "boolean", "description": "Whether explicitly approved by user." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "title", "content", "approved", "createdAt", "updatedAt"]
+    },
+    "ConversationMessage": {
+      "title": "ConversationMessage",
+      "description": "Persistent conversation message with intent classification and optional plan/sources.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "sender": { "type": "string", "enum": ["USER", "REPLAY", "SYSTEM"] },
+        "text": { "type": "string", "description": "Message body." },
+        "intentCategory": {
+          "type": "string",
+          "enum": ["CONVERSATION", "INFORMATION", "PHONE_COMMAND", "MULTI_STEP_TASK", "SENSITIVE_ACTION", "ERROR"]
+        },
+        "planStepsSummary": { "type": "string", "description": "Optional summary of agent steps." },
+        "sourcesSummary": { "type": "string", "description": "Optional factual sources summary." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sender", "text", "intentCategory", "createdAt"]
+    },
+    "ProductivityItem": {
+      "title": "ProductivityItem",
+      "description": "User reminder, note, task, or schedule item managed by Replay AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "kind": { "type": "string", "enum": ["REMINDER", "NOTE", "TASK", "SCHEDULE"] },
+        "title": { "type": "string" },
+        "details": { "type": "string" },
+        "dueLabel": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "kind", "title", "details", "completed", "createdAt", "updatedAt"]
+    },
+    "AutomationRoutine": {
+      "title": "AutomationRoutine",
+      "description": "Custom voice command or multi-step automation routine.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "triggerPhrase": { "type": "string" },
+        "description": { "type": "string" },
+        "actions": { "type": "array", "description": "Bounded list of action steps." },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "triggerPhrase", "description", "actions", "enabled", "createdAt", "updatedAt"]
+    },
+    "TaskRunLog": {
+      "title": "TaskRunLog",
+      "description": "Audit log of autonomous agent executions and outcomes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "objective": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["COMPLETED", "PARTIAL", "FAILED", "CANCELLED", "AWAITING_CONFIRMATION"]
+        },
+        "stepsSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "objective", "status", "stepsSummary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user Replay AI assistant preferences."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryEntry" },
+      "description": "User-approved long-term personal memories."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConversationMessage" },
+      "description": "Persistent conversation history."
+    },
+    "/users/{userId}/productivity/{itemId}": {
+      "schema": { "$ref": "#/entities/ProductivityItem" },
+      "description": "Reminders, notes, tasks, and daily schedule items."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/AutomationRoutine" },
+      "description": "Custom commands and multi-step automation routines."
+    },
+    "/users/{userId}/task_logs/{logId}": {
+      "schema": { "$ref": "#/entities/TaskRunLog" },
+      "description": "Autonomous agent execution history."
+    }
+  }
+}
